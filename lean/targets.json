@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-141143-CAB7-FiniteGridExclusionForSymmetricQutritCorrelations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "fb4be74b0d5c2c4d57220ae1d499825da9b0125ddd465cd300d2f98f581b88e8",
+      "source": {
+        "revision": "6a82f543f7e8434c0beb6e304f5aeb1ed111e2f1",
+        "path": "README.md",
+        "sha256": "86cd53a192ecb0c1d561a3ccdf0f6b6c96707ef4fc16e6732ca3851e1a961e6f",
+        "authors": [
+          "Sumit Rout",
+          "Some Sankar Bhattacharya",
+          "Paweł Horodecki"
+        ],
+        "locator": "Section IV.B.2, finite-grid no-solution assertion, PDF page 29",
+        "prior_credit": "Source claims, definitions and experimental data are due to Rout, Bhattacharya and Horodecki."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each ordered pair of integers from one through one hundred, divide both by one hundred to obtain the state and measurement visibilities. No normalized nonnegative three-by-three latent law and common five-by-three column-stochastic map produce the Table VII distribution for that parameter pair.",
+          "title": "Finite grid exclusion for symmetric qutrit correlations",
+          "value": "Certify a rational same-map counterexample at an actual grid pair."
+        },
+        "zh": {
+          "statement": "任取一至一百之间的一个有序整数对，将两数各除以一百，得到态与测量的可见度。不存在非负归一化的三乘三潜变量联合分布和共用的五乘三列随机矩阵，能够产生表 VII 的对应分布。",
+          "title": "对称三能级相关性的有限网格排除断言",
+          "value": "用网格内的有理参数给出可核验的同一映射反例。"
+        }
+      }
+    }
+  }
 }
