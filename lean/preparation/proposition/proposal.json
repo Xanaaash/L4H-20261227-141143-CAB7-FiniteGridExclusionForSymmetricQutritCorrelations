@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "has no solution",
+      "id": "grid-exclusion",
+      "lean_fragment": "routFiniteGridExclusion",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-6a82f543f7e8434c0beb6e304f5aeb1ed111e2f1",
+  "reading": {
+    "en": {
+      "contribution": "Certify a rational same-map counterexample at an actual grid pair.",
+      "credit": "The source statement and experiment are by Rout, Bhattacharya and Horodecki.",
+      "motivation": "Test the finite numerical assertion at its original quantifiers.",
+      "statement": "For each ordered pair of integers from one through one hundred, divide both by one hundred to obtain the state and measurement visibilities. No normalized nonnegative three-by-three latent law and common five-by-three column-stochastic map produce the Table VII distribution for that parameter pair.",
+      "title": "Finite grid exclusion for symmetric qutrit correlations"
+    },
+    "zh": {
+      "contribution": "用网格内的有理参数给出可核验的同一映射反例。",
+      "credit": "原文命题与实验由 Rout、Bhattacharya 与 Horodecki 提出。",
+      "motivation": "按原文量词检验有限数值断言。",
+      "statement": "任取一至一百之间的一个有序整数对，将两数各除以一百，得到态与测量的可见度。不存在非负归一化的三乘三潜变量联合分布和共用的五乘三列随机矩阵，能够产生表 VII 的对应分布。",
+      "title": "对称三能级相关性的有限网格排除断言"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-141143-CAB7-FiniteGridExclusionForSymmetricQutritCorrelations",
+  "review_scope": {
+    "boundary_cases": "Both axes include one hundredth and one. Neither includes zero.",
+    "correspondence": {
+      "conclusion": "Each of the ten thousand pairs is asserted to have no exact same-map factorization.",
+      "correspondence": "Zero-based indices ninety-nine and nineteen give unit state visibility and measurement visibility one fifth. The checked rational witness refutes the finite claim.",
+      "definitions": "The literal Table VII entries and the same-map factorization with a normalized ordered latent law.",
+      "hypotheses": "There are one hundred visibility labels on each axis, mapping to one hundredth through one.",
+      "reviewer": "site-review-3quacvPpseZaT6pAMChyrkhJH1thoJTU9os7Uoq5m-s",
+      "scope": "The mathematical assertion about the reported grid.",
+      "source_statement": "The finite no-solution assertion in Section IV.B.2."
+    },
+    "dependencies": "Table VII and the stochastic model in Equations 39 through 41.",
+    "domains": "Two independent finite grid indices, and real matrices for a five-output table and three latent labels.",
+    "nonvacuity": "The tested exact counterexample lies on the listed grid.",
+    "preparer": "site-publication-6a82f543f7e8434c0beb6e304f5aeb1ed111e2f1",
+    "reviewer": "site-review-3quacvPpseZaT6pAMChyrkhJH1thoJTU9os7Uoq5m-s",
+    "source_sha256": "86cd53a192ecb0c1d561a3ccdf0f6b6c96707ef4fc16e6732ca3851e1a961e6f",
+    "target_digest": "fb4be74b0d5c2c4d57220ae1d499825da9b0125ddd465cd300d2f98f581b88e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sumit Rout",
+      "Some Sankar Bhattacharya",
+      "Paweł Horodecki"
+    ],
+    "locator": "Section IV.B.2, finite-grid no-solution assertion, PDF page 29",
+    "path": "README.md",
+    "prior_credit": "Source claims, definitions and experimental data are due to Rout, Bhattacharya and Horodecki.",
+    "revision": "6a82f543f7e8434c0beb6e304f5aeb1ed111e2f1",
+    "sha256": "86cd53a192ecb0c1d561a3ccdf0f6b6c96707ef4fc16e6732ca3851e1a961e6f"
+  },
+  "source_digest": "86cd53a192ecb0c1d561a3ccdf0f6b6c96707ef4fc16e6732ca3851e1a961e6f",
+  "sources": {
+    "README.md": {
+      "sha256": "86cd53a192ecb0c1d561a3ccdf0f6b6c96707ef4fc16e6732ca3851e1a961e6f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Numerators of the publisher's Table 7 over the common denominator 144.\nThe arguments are the state visibility p and the measurement visibility u. -/\ndef routTable7Numerator (p u : ℝ) : Fin 5 → Fin 5 → ℝ :=\n  let l := p * u\n  let q := p * u ^ 2\n  ![ ![16 - 16*q, 8 + 4*q, 8 + 4*q, 8 + 4*l + 12*q, 8 - 4*l - 4*q],\n     ![8 + 4*q, 4 - 4*q, 4 + 2*q, 4 + 2*l - 3*q, 4 - 2*l + q],\n     ![8 + 4*q, 4 + 2*q, 4 - 4*q, 4 + 2*l - 3*q, 4 - 2*l + q],\n     ![8 + 4*l + 12*q, 4 + 2*l - 3*q, 4 + 2*l - 3*q, 4 + 4*l - 8*q, 4 + 2*q],\n     ![8 - 4*l - 4*q, 4 - 2*l + q, 4 - 2*l + q, 4 + 2*q, 4 - 4*l] ]\n\nnoncomputable def routTable7 (p u : ℝ) (a b : Fin 5) : ℝ :=\n  routTable7Numerator p u a b / 144\n\ndef routColumnStochastic (s : Fin 5 → Fin 3 → ℝ) : Prop :=\n  (∀ a i, 0 ≤ s a i) ∧ ∀ i, (∑ a : Fin 5, s a i) = 1\n\ndef routLatentLaw (l : Fin 3 → Fin 3 → ℝ) : Prop :=\n  (∀ i j, 0 ≤ l i j) ∧ (∑ i : Fin 3, ∑ j : Fin 3, l i j) = 1\n\ndef routSameMapProbability (s : Fin 5 → Fin 3 → ℝ)\n    (l : Fin 3 → Fin 3 → ℝ) (a b : Fin 5) : ℝ :=\n  ∑ i : Fin 3, ∑ j : Fin 3, s a i * l i j * s b j\n\ndef routSameMapRealizes (p u : ℝ) : Prop :=\n  ∃ (s : Fin 5 → Fin 3 → ℝ) (l : Fin 3 → Fin 3 → ℝ),\n    routColumnStochastic s ∧ routLatentLaw l ∧\n      ∀ a b, routSameMapProbability s l a b = routTable7 p u a b\n\n/-- V2 §IV.B.2 uses all ordered pairs in the 100-point rational grid. -/\nnoncomputable def routReportVisibility (i : Fin 100) : ℝ :=\n  ((i.val : ℝ) + 1) / 100\n\ndef routFiniteGridExclusion : Prop :=\n  ∀ i j : Fin 100, ¬ routSameMapRealizes (routReportVisibility i) (routReportVisibility j)\n\ndef wishpool_target_prop : Prop := routFiniteGridExclusion\n",
+    "state": "preparing",
+    "target_digest": "fb4be74b0d5c2c4d57220ae1d499825da9b0125ddd465cd300d2f98f581b88e8"
+  },
+  "target_id": "proposition"
+}

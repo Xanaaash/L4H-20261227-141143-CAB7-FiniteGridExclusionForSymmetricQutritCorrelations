@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At state visibility one and measurement visibility one fifth the exhibited rational matrix product equals all twenty-five target entries; this single pair refutes the finite assertion.",
+      "clause": "grid-exclusion",
+      "conclusion": "The target states the source's finite no-solution assertion. It is false under its own hypotheses, rather than a theorem whose numerical solver is being accepted.",
+      "definitions": "The task uses the same matrix S on both sides and an arbitrary normalized nonnegative three by three joint law, exactly as on PDF page 29.",
+      "dependencies": "The finite target uses the same Table VII formula and classical normalization. Verification of the rational factorization requires only exact multiplication.",
+      "hypotheses": "The grid runs from one hundredth through one, omits zero and contains the state visibility one and measurement visibility one fifth.",
+      "nonvacuity": "The finite domain has one hundred distinct labels on each axis. The witness matrices have nonnegative entries, column sums one for S and total mass one for the latent law.",
+      "quantifiers": "The target quantifies all ordered pairs of the one hundred finite labels. Adding one to each zero-based label and dividing by one hundred makes the intended 100 by 100 set.",
+      "scope_and_credit": "The report of a finite numerical search is on PDF page 29. The explicit formal assertion preserves that claim, while the independent witness refutes it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2814034d3e5512ef24823bcd77f9311f1c64a9b09149fda85fc69a53db779dd9",
+  "repository": "lean4human/L4H-20261227-141143-CAB7-FiniteGridExclusionForSymmetricQutritCorrelations",
+  "reviewer_operation": "site-review-3quacvPpseZaT6pAMChyrkhJH1thoJTU9os7Uoq5m-s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target quantifies all ordered pairs of the one hundred finite labels. Adding one to each zero-based label and dividing by one hundred makes the intended 100 by 100 set. The task uses the same matrix S on both sides and an arbitrary normalized nonnegative three by three joint law, exactly as on PDF page 29. The grid runs from one hundredth through one, omits zero and contains the state visibility one and measurement visibility one fifth. The target states the source's finite no-solution assertion. It is false under its own hypotheses, rather than a theorem whose numerical solver is being accepted. At state visibility one and measurement visibility one fifth the exhibited rational matrix product equals all twenty-five target entries; this single pair refutes the finite assertion. The finite domain has one hundred distinct labels on each axis. The witness matrices have nonnegative entries, column sums one for S and total mass one for the latent law. The finite target uses the same Table VII formula and classical normalization. Verification of the rational factorization requires only exact multiplication. The report of a finite numerical search is on PDF page 29. The explicit formal assertion preserves that claim, while the independent witness refutes it.",
+  "source_digest": "86cd53a192ecb0c1d561a3ccdf0f6b6c96707ef4fc16e6732ca3851e1a961e6f",
+  "target_id": "proposition"
+}
