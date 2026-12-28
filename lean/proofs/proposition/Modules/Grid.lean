@@ -29,7 +29,7 @@ theorem grid_necessary {i j : Fin 100}
   exact (grid_range i).2.eq_or_lt.resolve_right fun lt =>
     exclusion (grid_range i).1 lt (grid_range j).1 h
 
-/-- The first 58 columns admit exactly one state visibility each. -/
+/-- The first 58 columns have exactly one state visibility each. -/
 theorem first_columns (i j : Fin 100) (h : j.val < 58) :
     routSameMapRealizes (routReportVisibility i) (routReportVisibility j) ↔ i.val = 99 := by
   refine ⟨grid_necessary, fun e => ?_⟩
